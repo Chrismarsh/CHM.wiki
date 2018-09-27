@@ -6,7 +6,18 @@ The Canadian Hydrological Model (CHM) uses a novel, modular, mesh-based approach
 Installation
 ============
 
-For the general installation procedure, refer to the [CHM wiki](https://github.com/Chrismarsh/CHM/wiki/Building-CHM). A few tips for installation:
+For the general installation procedure, refer to the [build page](https://github.com/Chrismarsh/CHM/wiki/Building-CHM). 
+
+The simplest way to get started is:
+
+```
+git clone https://github.com/Chrismarsh/CHM.git
+mkdir build && cd build
+cmake -DSUPERBUILD=TRUE ../CHM
+make -j10
+```
+
+A few tips for installation:
 
 1. For `OS X` users, make sure you have `homebrew`, gcc, cmake installed, then simply invoke the `superbuild` instructions.
 
