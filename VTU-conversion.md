@@ -1,6 +1,6 @@
 The conversion of the vtu format to arbitrary GIS formats is provided by ```vtu2geo``` located in ```tools/vtu2geo/main.py```. Requires vtk and gdal + python bindings for each.
 
-This tool produces an internal shp file that corresponds to the triangulation and uses GDAL to rasterize this to an output geotiff.  
+This tool produces an internal shp file that corresponds to the triangulation and uses GDAL to rasterize this to an output geotiff. 
 
 The vtu files contain multiple variables. Therefore, each output geotiff is a 1-band file corresponding to the selected output. The variables of interest as set in the ```variables``` list.
 

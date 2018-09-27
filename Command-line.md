@@ -9,7 +9,7 @@ Options:
 - config, c
 - remove, r
 - remove-module, d
-- add-module, m             
+- add-module, m
 
 # config-file
 ```./CHM --config-file CHM_test.json```

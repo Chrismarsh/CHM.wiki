@@ -9,7 +9,7 @@ Below, all options are detailed, however please note some configuration options 
 Regardless of input coordinate system **all** input points are specified in latitude and longitude in WSG84.  
 
 The config file is structured into key:value pairs separated by commas. Key names are enclosed in quotes (" ").
-```
+```json
 {
   "key":
    {
@@ -17,7 +17,7 @@ The config file is structured into key:value pairs separated by commas. Key name
    },
    "key2":
    {
-    "value2:"True"
+    "value2":True
    }
 }
 

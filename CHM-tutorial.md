@@ -15,7 +15,11 @@ For the general installation procedure, refer to the [CHM wiki](https://github.c
                The imported target "CGAL::CGAL_Qt5" references the file
                but this file does not exist.  Possible reasons include:
 
-   check the auto-generated log files and screen output (you may use `build_command 2>&1 |tee output.txt` and retrieve `output.txt`). There is a chance the build system cannot resolve package dependencies on Linux systems, or you might miss some packages that the build system was not aware of (this is most likely to happen on a fresh installed system). Trying to install those packages manually (through `apt-get` or a better way `aptitude`) will resolve this. Prerequisite packages (this list is not exaustive) including: `freeglut3-dev`, `python-dev`, `libxml2-dev`, `libxslt-dev`, `autotools`, `m4`, `libgmp-dev`, `MFPR`, `Armadillo(including BLAS, LAPACK, libboost-dev, etc.)`. `curl`. An even better way is to refer to [Building on Ubuntu 16.04](https://github.com/Chrismarsh/CHM/wiki/Building-CHM#building-on-ubuntu-1604) (manually install proj4/QT5/CGAL/Amardillo/TBB/Boost/GSL/Curses using `apt-get`)
+   check the auto-generated log files and screen output (you may use `build_command 2>&1 |tee output.txt` and retrieve `output.txt`). 
+
+   If using supperbuild, it is possible that there is an error further up that may be impacting the full build. If using superbuild on a relatively clean system (e.g., fresh installed system), you may miss some packages that the 3rd party libraries depend on. Or, the build system cannot resolve package dependencies,
+
+   Trying to install those packages manually (through `apt-get` or similar) will resolve this. Prerequisite packages for some of the 3rd party libraries (this list is not exhaustive) include: `freeglut3-dev`, `python-dev`, `libxml2-dev`, `libxslt-dev`, `autotools`, `m4`, `libgmp-dev`, `MFPR`, `Armadillo(including BLAS, LAPACK, libboost-dev, etc.)`, and `curl`. An even better way is to refer to [Building on Ubuntu 16.04](https://github.com/Chrismarsh/CHM/wiki/Building-CHM#building-on-ubuntu-1604) (manually install via packager amanger proj4/QT5/CGAL/Amardillo/TBB/Boost/GSL/Curses) in order to retrieve the needed dependencies.
 
 3. Make sure you are doing an out-of-source build, i.e., build source outside the source folder, like
 
@@ -24,9 +28,9 @@ For the general installation procedure, refer to the [CHM wiki](https://github.c
          cmake -DSUPERBUILD=TRUE ../CHM_SOURCE
          make -j10
 
-4. If you failed a build for whatever reason, run `clean_cmake.sh` before the next build attempt. The reason is `cmake` is known to be sticky on its configuration files and the cache might become stale;
+4. If you build in source and need a clean start, run `clean_cmake.sh`. Because of how cmake  caches found libraries, etc., this can also be used after large system changes (e.g., install dependency) to refresh its configuration files and the cache.
 
-5. Set up library path. Edit your `.bashrc`, and add (`build_dir` refers to the path to `build`)
+5. On some machines, you may need to set up library path. Edit your `~/.bashrc`, and add (`build_dir` refers to the path to `build`)
 
          export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:build_dir/lib/gsl/lib:build_dir/lib:build_dir/lib/VTK-prefix/src/VTK/lib:build_dir/lib/VTK/lib:build_dir/lib/gperftools/lib:build_dir/lib/gsl/lib:build_dir/lib/boost/lib:build_dir/lib/netcdf-c/lib:build_dir/lib/ViennaCL/lib:build_dir/lib/sparsehash/lib:build_dir/lib/gdal/lib:build_dir/lib/hdf5/lib:build_dir/lib/proj4/lib
 
@@ -39,7 +43,12 @@ For the general installation procedure, refer to the [CHM wiki](https://github.c
 How it works
 ============
 
-Configuration parser $\rightarrow$ Terrain representation (raster data) $\rightarrow$ Parameterization (triangulation of raster data) $\rightarrow$ Input filter $\rightarrow$ Modular process $\rightarrow$ Output/Data visualization
+- Configuration parser 
+- Terrain representation (raster data) 
+- Parameterization (triangulation of raster data)
+- Input filter 
+- Modular process 
+- Output/Data visualization
 
 Configuration parser
 --------------------
@@ -52,19 +61,19 @@ A sample JSON configuration file is listed in Appendix.
 
 Specifying options through the [command line](https://github.com/Chrismarsh/CHM/wiki/Command-line) can be done with either long- or short-form flags, i.e., --help, --version(-v), --config-file(-f), --config(-c), --remove(-r), --remove-module(-d), --add-module(-m).
 
-“<span>--config(-c)</span>” overrides configurations in configuration files; however, this parameter does not support list values, for example:
+“--config(-c)” overrides configurations in configuration files; however, this parameter does not support list values, for example:
 
     -c config.Harder_precip_phase.const.b:1.5 -c config.debug.debug_level:"error"
 
-“<span>--remove(-r)</span>” removes configurations, and it overrides configurations specified by “--config”:
+“--remove(-r)” removes configurations, and it overrides configurations specified by “--config”:
 
     -c nproc:2 -r nproc
 
-“<span>--remove-module(-d)</span>” removes a module, and it overrides configurations specified by “--config”:
+“--remove-module(-d)” removes a module, and it overrides configurations specified by “--config”:
 
     -d Marsh_shading_iswr
 
-“<span>--add-module(-m)</span>” adds a module to the list:
+“--add-module(-m)” adds a module to the list:
 
     -m snobal -m Marsh_shading_iswr
 
@@ -89,7 +98,7 @@ Important notes:
 
 2.  Do not prefix a number with zero (0). This is the octal prefix and it will cause the JSON parser to choke on lines that otherwise look fine;
 
-3.  Currently, mesher produces meshes that projected in Albers Conic equal area. Support for full exists, but there is an issue with computing surface normals;
+3.  Currently, `mesher` produces meshes that projected in Albers Conic equal area. Support for geographic exists in CHM, but there is an issue with computing surface normals;
 
 4.  Regardless of input coordinate system all input points are specified in latitude and longitude in WSG84.
 
@@ -97,7 +106,7 @@ Configurations include:
 
 1.  [option](https://github.com/Chrismarsh/CHM/wiki/Configuration#option) specifies additional options in the simulation;
 
-2.  [modules](https://github.com/Chrismarsh/CHM/wiki/Configuration#modules) specifies module components (introduces in Section \[sec\_module\] to load. Modules order as defined in this list has no bearing on the order they are run. Note modules are in a list (`[]`). Modules may be commented out to remove them from execution. Module names are case sensitive. The `point_mode` module is required to enable point mode, in addition to being enabled in `option.point_mode`;
+2.  [modules](https://github.com/Chrismarsh/CHM/wiki/Configuration#modules) specifies module components to load. Modules order as defined in this list has no bearing on the order they are run. Note modules are in a list (`[]`). Modules may be commented out to remove them from execution. Module names are case sensitive. The `point_mode` module is required to enable point mode, in addition to being enabled in `option.point_mode`;
 
 3.  [remove\_depency](https://github.com/Chrismarsh/CHM/wiki/Configuration#remove_depency) is to resolve circular dependencies among modules;
 
@@ -167,7 +176,7 @@ Note! Filters run in the order defined in the configuration file.
 Input Timeseries
 ----------------
 
-Time series data are input in a tab delimitated format. Refer to [Timeseries](https://github.com/Chrismarsh/CHM/wiki/Timeseries) for accepted format.
+Time series data are input in a tab delimited format. Refer to [Timeseries](https://github.com/Chrismarsh/CHM/wiki/Timeseries) for accepted format.
 
 Modules and parallelization
 ---------------------------
@@ -178,35 +187,35 @@ Modules and parallelization
 
     Pre condition
 
-    :   input forcing data or post-conditions from other `module`s;
+    -   input forcing data or post-conditions from other `module`s;
 
     Post condition
 
-    :   see pre condition;
+    -   see pre condition;
 
     Variables
 
-    :   provide global variables to other `module`s, but these variables do not change in other `module`s.
+    -   provide global variables to other `module`s, but these variables do not change in other `module`s.
 
 2.  There are two types of `module`s:
 
     Forcing data interpolant
 
-    :   depends upon point-scale input forcing data variables and interpolate these data onto every domain element;
+    -   depends upon point-scale input forcing data variables and interpolate these data onto every domain element;
 
     Standard process module
 
-    :   depends only upon the output of interpolation `module`s or other `module`s’ output.
+    -   depends only upon the output of interpolation `module`s or other `module`s’ output.
 
 3.  Parallelizations are offered in two ways, each module belongs to one of them:
 
     Data parallel
 
-    :   point-scale models that are applied to every triangle;
+    -   point-scale models that are applied to every triangle;
 
     Domain parallel
 
-    :   requires knowledge of surrounding mesh points.
+    -   requires knowledge of surrounding mesh points.
 
     Parallelization process group `module`s with same parallel type (data/domain) together and execute them simultaneously.
 
@@ -253,7 +262,7 @@ A “Hello World” example
 =======================
 
 Source code (JSON file) of the example is listed as follows:
-
+```json
       {
     
       "option":
@@ -371,7 +380,6 @@ Source code (JSON file) of the example is listed as follows:
     
       "UpperClearing":
       {
-      // "file":"met/upper_clearing_vwdir.txt",
       "file":"met/uc_2005_2018.txt",
       "longitude": -115.175362,
       "latitude":  50.956547,
@@ -389,3 +397,4 @@ Source code (JSON file) of the example is listed as follows:
       }
     
       }
+```

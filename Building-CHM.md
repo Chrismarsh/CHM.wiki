@@ -1,36 +1,40 @@
 # Dependencies
 * autotools (if doing superbuild)
-* Cmake >3.3
+* Cmake >3.12
 * Matlab (optional)
 * Armadillo
+* Eigen3
+* proj4
+* ViennaCL
+* NetCDF-cxx
 * boost
 * GNU GSL
 * Intel TBB
 * GDAL (>2.0)
 * CGAL
 * Paraview (if building the filter) 
-* VTK (if not building the filter)
+* VTK
 * ncurses
 * C++11 compliant compiler
 * netCDF C with c++ bindings
 
 # Superbuild
-If SUPERBUILD is defined, CHM will download, patch, and build all required dependencies. To do this, do
+If `-DSUPERBUILD=TRUE` is defined, CHM will download, patch, and build all required dependencies. Superbuild does assume that the dependencies for each dependency is available.
+
+To do this, do
 
 ```
 cmake -DSUPERBUILD=TRUE .
 ```
 
-If gperftools fails to build with an error about nanosleep it is due to this regression (?) with older gcc versions
+If `gperftools` fails to build with an error about `nanosleep` it is due to this regression (?) with older gcc versions
 https://bugs.launchpad.net/ubuntu/+source/gcc-4.6/+bug/1269803
 
 disable tcmalloc with `-DUSE_TCMALLOC=FALSE`
 
-If GDAL fails with an error about sprintf, modify the `MakeLists_external.txt.in` file to include the DONT_DEPRECATE_SPRINTF
+If GDAL fails with an error about `sprintf`, modify `MakeLists_external.txt.in`  to include the `-DDONT_DEPRECATE_SPRINTF`
 https://github.com/Chrismarsh/CHM/blob/master/CMakeLists_external.txt.in#L146
 
-If using Intel's C++ compiler cmake version >=3.6 is required to build VTK/Paraview
-http://public.kitware.com/pipermail/paraview/2017-March/039725.html
 
 # Compile
 
@@ -44,13 +48,12 @@ make -j10 CHM
 
 
 # netCDF
-The NetCDF-cxx4 pre 4.2 does not work with CHM and thus 4.3+ is required. However, this generally requires building HDF5, netCDF, and netCDF cxx from source. NetCDF is fussy about which HDF5 version it is build against.
+The NetCDF-cxx4 pre 4.2 does not work with CHM and thus 4.3+ is required. However, this generally requires building HDF5, netCDF, and netCDF-cxx from source. NetCDF is fussy about which HDF5 version it is built against. Superbuild will build HDF5, NetCDF, and NetCDF-cxx.
 
-Although there is a superbuild component for netCDF,  the cxx4 bindings do not reliably link against the custom built netcdf, and often end up linking against a system netcdf, causing runtime errors. 
-
-If you need to build netCDF, then do a custom build of GDAL as the superbuild GDAL will not link against netcdf and hdf5. 
+If a custom netCDF is used, also build GDAL so-as to not bring in system netcdf and hdf5 libraries.
 
 To do a manual build of netCDF:
+
 ### Build HDF5
 https://support.hdfgroup.org/HDF5/release/obtainsrc.html
 ```
@@ -61,7 +64,8 @@ $ make install
 
 ### Build netCDF
 Use git master
- ```
+
+```
 $ git clone https://github.com/Unidata/netcdf-c.git
 $ cd netcdf-c
 $ autoreconf -if
@@ -70,7 +74,7 @@ $ make
 $ make install
 ```
 
-### Build netCDF cxx
+### Build netCDF-cxx
 ```
 $ git clone https://github.com/Unidata/netcdf-cxx4.git
 $ cd netcdf-cxx4
@@ -78,6 +82,7 @@ $ cmake -DNETCDF_C_LIBRARY=/opt/netcdf/lib/libnetcdf.so -DnetCDF_INCLUDE_DIR=/op
 $ make
 $ make install
 ```
+
 and then build CHM with
 
 ```
@@ -145,6 +150,9 @@ sudo apt-get install libpython3.5-dev
 ```
 
 # Troubleshooting
+
+If there are issues with a library, let CHM Superbuild build it.
+
 ## Matlab
 ### OSX 
 * Create a symbolic link from /usr/bin to the matlab install
@@ -155,15 +163,6 @@ Usage of the matlab engine requires installing csh
 ## Intel compiler
     /usr/lib/armadillo_bits/config.hpp
 comment out l. 173
-
-## VTK
-Older versions of VTK may have to patch here
-http://review.source.kitware.com/#/c/11956/5/Common/Core/vtkMath.h
-when building with C++11 
-
-on CentOS 7.3.1611 (CORE), e.g., WestGrid machines, requires the VTK patch in the main tree to circumvent this issue
-https://gitlab.kitware.com/vtk/vtk/issues/17077
-
 
 ## Google test
 Google test can be patched following
@@ -183,4 +182,4 @@ to print the boost::exception diagnostic information
     >     catch (...) { \
 # Machine specific fixes
 ## Westgrid Graham
-Requires setting the DONT DEPRECATE SPRINTF CXXFLAG in CMakeList_external.in
+Requires setting the `DONT_DEPRECATE_SPRINTF_CXXFLAG` in CMakeList_external.in
