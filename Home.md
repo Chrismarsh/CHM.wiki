@@ -3,6 +3,14 @@ Introduction
 
 The Canadian Hydrological Model (CHM) uses a novel, modular, mesh-based approach for developing and testing process representations in hydrological modelling. It can move between spatial scales, temporal scales, and spatial extents. Its key features include the abilities to i) capture spatial heterogeneity in surface discretizations in an efficient manner, ii) include multiple process representations; iii) change, remove, and decouple hydrological process algorithms, iv) work both with spatially localized (point) and non-localized (distributed) models, v) span multiple spatial extents and scales, and vi) utilize a variety of forcing fields for boundary and initial conditions. You can visit the project Github [page](https://github.com/Chrismarsh/CHM). Contact its core developer [Chris Marsh](https://github.com/Chrismarsh) for further details/inquiries.
 
+### Contributions
+Thanks to:
+
+[Nic Wayand](https://github.com/Nicwayand) for helping with many feature requests, testing, and implementation of CHM for [snowcast.ca](http://www.snowcast.ca).
+
+[Wenxian Guo](https://github.com/WXGopher/) for compiling the main tutorial page, clarifications and additions to documentation, scaling tests, and test the build system.
+
+
 Installation
 ============
 
