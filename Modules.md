@@ -220,10 +220,6 @@ This purpose of this chunking is to attempt to schedule as many modules as possi
 # Registration with module factory
 Once the module has been written, it needs to be registered with the module factory. 
 
-1. Add the modules .hpp file as an include to ```module_factory.hpp```
-2. Add to the if-chain in ```module_factory.cpp``` to create a module based off a string parameter.
-
-```cpp
-else if (ID == "Gray_inf")
-        mod = new Gray_inf(config);
-```
+1. In the `hpp` file, within the class definition add `REGISTER_MODULE_HPP(module_name);` where `module_name` exactly matches the class name
+2. In the `cpp` file, outside of all the other definitions add `REGISTER_MODULE_CPP(module_name);`
+3. All configuration options, use of the module, etc will be refered to as `module_name` in the config file.
