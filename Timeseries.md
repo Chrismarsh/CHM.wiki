@@ -1,3 +1,5 @@
+
+# ASCII file forcing data
 Time series data are input in a tab delimitated format. The only required column name is ```datetime```. Datetime format is ISO standard as [year][month][day]T[hour][minute][second]. Column order does not matter. The model may start at any time, however there is an assumption of (1) constant time stepping and (2) all forcing files have the same start and end dates. The difference in time_0 and time_1 is used to determine the internal model timesteps. The variable names in the columns must be the same names as what the interpolation modules expect. Missing values are permitted and should be set to -9999. Timezone should match the "UTC_offset" parameter in the configuration file.
 
 ```
@@ -20,3 +22,30 @@ obs.index = pd.to_datetime(obs.index)
 ```
 
 Various conversion scripts for other models' input/output are located in ```tools```
+
+These are specific in the forcing section of the configuration file
+```
+    "station_name": {
+        "elevation": 1580.0,
+        "file": "05BA801_out.txt",
+        "latitude": 51.416667,
+        "longitude": -116.183333
+    }
+```
+
+# NetCDF
+
+NetCDF files are specific on a lat/long grid. These are added as follows. Filters can be run on them, but the same filter is run across the entire netcdf grid
+
+``` "forcing":
+  {
+        "UTC_offset":0,
+        "use_netcdf":true,
+        "file":"GEM-CHM_2p5_snowcast_2017090106_2018083005.nc",
+        "filter": {
+            "scale_wind_speed": {
+                "Z_F": 40,
+                "variable": "u"
+       }
+    }
+  }```
