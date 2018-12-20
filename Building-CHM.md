@@ -6,17 +6,17 @@
 * Eigen3
 * proj4
 * ViennaCL
-* NetCDF-cxx
-* boost
+* netCDF  & NetCDF-cxx
+* boost (>1.68)
 * GNU GSL
 * Intel TBB
 * GDAL (>2.0)
 * CGAL
 * Paraview (if building the filter) 
-* VTK
+* VTK (>8.1)
 * ncurses
 * C++11 compliant compiler
-* netCDF C with c++ bindings
+
 
 # Superbuild
 If `-DSUPERBUILD=TRUE` is defined, CHM will download, patch, and build all required dependencies. Superbuild does assume that the dependencies for each dependency is available.
@@ -153,16 +153,17 @@ sudo apt-get install libpython3.5-dev
 
 If there are issues with a library, let CHM Superbuild build it.
 
+## Proj4 segfault
+The VTK and GDAL libraries both have their own proj4 library. As a result, unless VTK and GDAL are built against the same proj4 library, segfaults occur when calling into the proj4 library. Therefore if you need to build VTK or GDAL, you should build both.
+
 ## Matlab
 ### OSX 
 * Create a symbolic link from /usr/bin to the matlab install
 * ```sudo ln -s /Applications/MATLAB_R2013a.app/bin/matlab /usr/bin/matlab```
 
 ### Linux:
-Usage of the matlab engine requires installing csh
-## Intel compiler
-    /usr/lib/armadillo_bits/config.hpp
-comment out l. 173
+Usage of the matlab engine requires installing `csh`
+
 
 ## Google test
 Google test can be patched following
@@ -180,6 +181,26 @@ to print the boost::exception diagnostic information
     <       std::cout << boost::diagnostic_information(e) << std::endl;  \
     ---
     >     catch (...) { \
-# Machine specific fixes
+    
+# Machine specific notes
 ## Westgrid Graham
-Requires setting the `DONT_DEPRECATE_SPRINTF_CXXFLAG` in CMakeList_external.in
+Requires setting the `DONT_DEPRECATE_SPRINTF_CXXFLAG` in CMakeList_external.in for the GDAL build. 
+
+A large portion of the libraries required are available via the module system. Use the following to use these libraries. CMake on Graham is too old, so define `CMAKE` within the script to point to a 3.12 or greater version
+
+	#!/bin/bash
+	module load intel/2018.3
+	module load openmpi/3.1.2
+	module load cgal/4.9
+	module load gsl/2.5
+	module load boost/1.68.0
+	module load netcdf/4.6.1
+	module load netcdf-c++4/4.3.0
+	module load tbb
+	
+	CMAKE= < path to cmake 3.12 or greater>
+	GDAL_ROOT=$EBROOTGDAL $CMAKE -DCMAKE_CXX_COMPILER=icpc -DCMAKE_C_COMPILER=icc  -DBUILD_VIENNACL=TRUE  -DBUILD_VTK=TRUE -DBUILD_GDAL=TRUE -DBUILD_ARMADILLO=TRUE  -DNETCDF_DIR=$EBROOTNETCDF   -DNETCDF_INCLUDE_DIR=$EBROOTNETCDF/include   -DNETCDF_CXX_ROOT=$EBROOTNETCDFMINCPLUSPLUS4 -DPROJ4_ROOT=$EBROOTPROJ ~/CHM && make -j10
+	
+Note that everytime CHM is run, the module commands will need to be run to load all the required libraries. 
+
+The system VTK and GDAL libraries are built against different proj4 versions, so VTK and GDAL must be build from source to ensure they link against the correct proj4. Otherwise, a segfault occurs as soon as proj4 is called.
