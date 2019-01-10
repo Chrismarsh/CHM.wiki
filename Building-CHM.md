@@ -184,9 +184,15 @@ to print the boost::exception diagnostic information
     
 # Machine specific notes
 ## Westgrid Graham
-Requires setting the `DONT_DEPRECATE_SPRINTF_CXXFLAG` in CMakeList_external.in for the GDAL build. 
 
-A large portion of the libraries required are available via the module system. Use the following to use these libraries. CMake on Graham is too old, so define `CMAKE` within the script to point to a 3.12 or greater version
+The CMake file has a hostname check for Graham, and uses a Graham specific CMakeList_external.txt.in to work around all of Graham's  specifics.
+
+Requires setting the `DONT_DEPRECATE_SPRINTF_CXXFLAG` in CMakeList_external.in for the GDAL build. This is done automatically.
+
+A large portion of the libraries required are available via the module system. However, linking against the system netcdf, vtk, and gdal appears to produce conflicts with the proj library. There is no clear way forward on this yet. The below instructions are kept so-as to revist this in the future, but **superbuild should be used on graham.**
+
+### Using the module system
+Use the following to use these libraries. CMake on Graham is too old, so define `CMAKE` within the script to point to a 3.12 or greater version
 
 	#!/bin/bash
 	module load intel/2018.3
