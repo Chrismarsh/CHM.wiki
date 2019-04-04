@@ -37,7 +37,7 @@ To view the point labels:
 If single triangle point-output is selected, these points are written to a seperate vtp file (`output_points.vtp`) in the output/points directory. To view, follow the above directions.
 
 # Remote visualization on Graham
-A pvserver can be hosted on Compute Canada's Graham cluster, allowing for remote visualization without the need to copy files locally. CC notes this is still experimental and crashes do occur. However, it seems to generally work well. Instructions can be found [here](https://docs.computecanada.ca/wiki/Visualization/en#CPU-based_ParaView_client-server_visualization_on_general_purpose_clusters). Contrary to documentation, some users have found better performance not using `--mesa-swr-avx2` and some stability improvements were found too. It is worth trying with and without this option.
+A pvserver can be hosted on Compute Canada's Graham cluster, allowing for remote visualization without the need to copy files locally. CC notes this is still experimental and crashes do occur. However, it seems to generally work well. Instructions can be found [here](https://docs.computecanada.ca/wiki/ParaView). Contrary to documentation, some users have found better performance not using `--mesa-swr-avx2` and some stability improvements were found too. It is worth trying with and without this option.
 
 ### Note that the local Paraview client version must *exactly* match the pvserver version on Graham.
 
