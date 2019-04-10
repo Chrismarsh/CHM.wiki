@@ -39,5 +39,7 @@ If single triangle point-output is selected, these points are written to a seper
 # Remote visualization on Graham
 A pvserver can be hosted on Compute Canada's Graham cluster, allowing for remote visualization without the need to copy files locally. CC notes this is still experimental and crashes do occur. However, it seems to generally work well. Instructions can be found [here](https://docs.computecanada.ca/wiki/ParaView). Contrary to documentation, some users have found better performance not using `--mesa-swr-avx2` and some stability improvements were found too. It is worth trying with and without this option.
 
+For larger domains and complex multi-views, using the GPU nodes appears to be more stable.
+
 ### Note that the local Paraview client version must *exactly* match the pvserver version on Graham.
 
