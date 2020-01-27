@@ -60,13 +60,7 @@ Install the dependencies into your local conan cache (`~/.conan/data`)
 conan install ~/CHM -if=.
 ```
 
-The `-if=.` will produce the FindXXX.cmake files required for the CHM build into the current directory. Both `Ninja` and `make` (this is the default) are supported. To use `Ninja`, add
-
-```
-CONAN_CMAKE_GENERATOR="Ninja" conan install ~/CHM -if=.
-```
-
-Ninja speeds up compilation of CHM by ~6%.
+The `-if=.` will produce the FindXXX.cmake files required for the CHM build into the current directory. 
 
 If you need to build dependencies from source, use the `--build missing` option like:
 
@@ -81,7 +75,14 @@ You can set the install prefix to be anywhere, such as shown in the example belo
 cmake ~/CHM -DCMAKE_INSTALL_PREFIX=/opt/chm-install
 ```
 
-This should complete without any errors
+This should complete without any errors.
+Both `Ninja` and `make` (this is the default) are supported. To use `Ninja`, add
+
+```
+cmake ~/CHM -DCMAKE_INSTALL_PREFIX=/opt/chm-install -G "Ninja"
+```
+
+Ninja speeds up compilation of CHM by ~6%.
 
 ## Building
 Using make
@@ -99,6 +100,11 @@ ninja -C .
 
 ## Run tests
 Tests can be enabled with `-DBUILD_TESTS=TRUE` and run with `make check`
+
+## Install
+```
+make install
+```
 
 # Troubleshooting
 
