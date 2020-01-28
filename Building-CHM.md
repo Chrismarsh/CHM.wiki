@@ -2,7 +2,7 @@
 
 CHM uses [conan](https://conan.io/) to manage and build all dependencies. Because of the various requirements on build configuration, versions, and interdependencies, using system libraries it not supported.
 
-All of the CHM depdendencies are built on Travis-CI and uploaded to the [bintray](https://bintray.com/chrismarsh/CHM) repository to serve prebuilt binaries. This means that _if_ the CHM build is done with supported compilers and operating system (described later), the dependencies do not need to be built by the end user.
+All of the CHM dependencies are built on Travis-CI and uploaded to the [bintray](https://bintray.com/chrismarsh/CHM) repository to serve prebuilt binaries. This means that _if_ the CHM build is done with supported compilers and operating system (described later), the dependencies do not need to be built by the end user.
 
 # Build requirements
 Linux and MacOS are the only supported environments.
@@ -18,11 +18,20 @@ If some dependencies need to be built from source, ensure the following are also
 
 On MacOS, [homebrew](https://brew.sh/) should be used to install cmake and conan. Macport based installs likely work, but have not been tested.
 
+# Supported environments
 
+Linux:
+    Ubuntu 18.04
+
+MacOs:
+    Mojave, Catalina
+
+gcc (libc 2.27+):
+    7.x, 8.x 
 
 # Compile
 
-Throughout, this document assumes a working development environment, but a blank conan environemtn
+Throughout, this document assumes a working development environment, but a blank conan environment
 
 ## Setup conan
 ```
@@ -43,6 +52,13 @@ and if using gcc, do
 conan profile update settings.compiler.libcxx=libstdc++11 default  #with gcc
 ```
 
+If you change compilers, such as on a cluster with a modules system, you can rerun 
+```
+conan profile new default --detect --force
+```
+
+to detect the new compiler settings. The `cppstd` and `libcxx` settings need to be reapplied once this is done.
+
 ## Setup CHM source folders
 An out of source build should be used. This makes it easier to clean up and start from scratch. An example is given below:
 ```
@@ -60,7 +76,7 @@ Install the dependencies into your local conan cache (`~/.conan/data`)
 conan install ~/CHM -if=.
 ```
 
-The `-if=.` will produce the FindXXX.cmake files required for the CHM build into the current directory. 
+The `-if=.` will produce the `FindXXX.cmake` files required for the CHM build into the current directory. 
 
 If you need to build dependencies from source, use the `--build missing` option like:
 
@@ -99,12 +115,10 @@ ninja -C .
 ```
 
 ## Run tests
-Tests can be enabled with `-DBUILD_TESTS=TRUE` and run with `make check`
+Tests can be enabled with `-DBUILD_TESTS=TRUE` and run with `make check`/ `ninja check`
 
 ## Install
-```
-make install
-```
+`make install`/`ninja install`
 
 # Troubleshooting
 
@@ -138,3 +152,47 @@ to print the boost::exception diagnostic information
     >     catch (...) { \
     
 
+# Building on WestGrid
+
+To build on WestGrid's Graham machine, all dependencies must be built from source to ensure the correct optimizations are used. As well, Conan detects libc versions via compiler version, however on the CentOS 7 system on Graham, the libc is much older than the compiler would suggest, thus the prebuilt libraries will not link correctly.
+
+## Setup Conan
+```
+module load gcc/8.3.0
+module load python/3.7.4
+module load cmake/3.16
+virtualenv ~/conan_env
+source ~/conan_env/bin/activate
+pip install conan
+conan profile new default --detect
+conan remote add bincrafters https://api.bintray.com/conan/bincrafters/public-conan
+conan remote add CHM https://api.bintray.com/conan/chrismarsh/CHM
+conan profile update settings.compiler.cppstd=14 default  
+conan profile update settings.compiler.libcxx=libstdc++11 default  #with gcc
+```
+
+If a different gcc version is used, 
+```
+conan profile new default --detect --force 
+conan profile update settings.compiler.cppstd=14 default  
+conan profile update settings.compiler.libcxx=libstdc++11 default  #with gcc
+```
+
+Needs to be re-run. Doing so will require a full rebuilt of all dependencies.
+
+## Building CHM
+Ensure the environment is correctly setup
+
+```
+module load cmake/3.16
+module load gcc/8.3.0
+module load python/3.7.4
+source ~/conan_env/bin/activate
+```
+
+then build dependencies and CHM as described above with the following change
+```
+conan install ~/CHM -if=. --build 
+```
+
+To ensure _all_ dependencies are built from source.
