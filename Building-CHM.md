@@ -117,6 +117,8 @@ cmake ~/CHM -DCMAKE_INSTALL_PREFIX=/opt/chm-install -G "Ninja"
 
 Ninja speeds up compilation of CHM by ~6%.
 
+The default build option creates an optimizted “release” build. To build a debug build, use `-DCMAKE_BUILD_TYPE=Debug`.
+
 ## Building
 Using make
 ```

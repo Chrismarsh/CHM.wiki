@@ -16,49 +16,6 @@ Installation
 
 For the general installation procedure, refer to the [build page](https://github.com/Chrismarsh/CHM/wiki/Building-CHM). 
 
-The simplest way to get started is:
-
-```
-git clone https://github.com/Chrismarsh/CHM.git
-mkdir build && cd build
-cmake -DSUPERBUILD=TRUE ../CHM
-make -j10
-```
-
-A few tips for installation:
-
-1. For `OS X` users, make sure you have `homebrew`, gcc, cmake installed, then simply invoke the `superbuild` instructions.
-
-2. If you encounter an error like
-
-               The imported target "CGAL::CGAL_Qt5" references the file
-               but this file does not exist.  Possible reasons include:
-
-   check the auto-generated log files and screen output (you may use `build_command 2>&1 |tee output.txt` and retrieve `output.txt`). 
-
-   If using supperbuild, it is possible that there is an error further up that may be impacting the full build. If using superbuild on a relatively clean system (e.g., fresh installed system), you may miss some packages that the 3rd party libraries depend on. Or, the build system cannot resolve package dependencies,
-
-   Trying to install those packages manually (through `apt-get` or similar) will resolve this. Prerequisite packages for some of the 3rd party libraries (this list is not exhaustive) include: `freeglut3-dev`, `python-dev`, `libxml2-dev`, `libxslt-dev`, `autotools`, `m4`, `libgmp-dev`, `MFPR`, `Armadillo(including BLAS, LAPACK, libboost-dev, etc.)`, and `curl`. An even better way is to refer to [Building on Ubuntu 16.04](https://github.com/Chrismarsh/CHM/wiki/Building-CHM#building-on-ubuntu-1604) (manually install via packager amanger proj4/QT5/CGAL/Amardillo/TBB/Boost/GSL/Curses) in order to retrieve the needed dependencies.
-
-3. Make sure you are doing an out-of-source build, i.e., build source outside the source folder, like
-
-         mkdir build
-         cd build
-         cmake -DSUPERBUILD=TRUE ../CHM_SOURCE
-         make -j10
-
-4. If you build in source and need a clean start, run `clean_cmake.sh`. Because of how cmake  caches found libraries, etc., this can also be used after large system changes (e.g., install dependency) to refresh its configuration files and the cache.
-
-5. On some machines, you may need to set up library path. Edit your `~/.bashrc`, and add (`build_dir` refers to the path to `build`)
-
-         export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:build_dir/lib/gsl/lib:build_dir/lib:build_dir/lib/VTK-prefix/src/VTK/lib:build_dir/lib/VTK/lib:build_dir/lib/gperftools/lib:build_dir/lib/gsl/lib:build_dir/lib/boost/lib:build_dir/lib/netcdf-c/lib:build_dir/lib/ViennaCL/lib:build_dir/lib/sparsehash/lib:build_dir/lib/gdal/lib:build_dir/lib/hdf5/lib:build_dir/lib/proj4/lib
-
-   and do
-
-         source ~/.bashrc
-
-6. The default build option, though it uses a “release” build, should generate debugging symbols. Another option to keep compiler optimizations but still generate debugging symbols is `-DCMAKE_BUILD_TYPE=RelWithDebInfo`.
-
 How it works
 ============
 
