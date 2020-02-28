@@ -16,6 +16,9 @@ If some dependencies need to be built from source, ensure the following are also
 * autotools
 * m4
 
+Optionally:
+* MPI (OpenMPI/&c)
+
 On MacOS, [homebrew](https://brew.sh/) should be used to install cmake and conan. Macport based installs likely work, but have not been tested.
 
 # Supported environments
@@ -84,6 +87,20 @@ If you need to build dependencies from source, use the `--build missing` option 
 conan install ~/CHM -if=. --build missing
 ```
 
+
+### MPI
+If MPI is to be used, the prebuilt Boost dependency from Conan will not have it enabled. Thus, it should be rebuilt locally to ensure the local MPI configuration is correctly used:
+
+```
+conan install ~/CHM -if=. --build boost
+```
+
+### OpenMP
+On MacOS, the openmp library should be installed via homebrew:
+
+```
+brew install libomp
+```
 
 ## Run cmake
 You can set the install prefix to be anywhere, such as shown in the example below
