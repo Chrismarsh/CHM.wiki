@@ -177,7 +177,7 @@ To build on WestGrid's Graham machine, all dependencies must be built from sourc
 
 ## Setup Conan
 ```
-module load gcc/8.3.0
+module load gcc/7.3.0
 module load python/3.7.4
 module load cmake/3.16
 virtualenv ~/conan_env
@@ -204,7 +204,7 @@ Ensure the environment is correctly setup
 
 ```
 module load cmake/3.16
-module load gcc/8.3.0
+module load gcc/7.3.0
 module load python/3.7.4
 source ~/conan_env/bin/activate
 ```
