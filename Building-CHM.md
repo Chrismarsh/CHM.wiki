@@ -142,7 +142,13 @@ Tests can be enabled with `-DBUILD_TESTS=TRUE` and run with `make check`/ `ninja
 # Troubleshooting
 
 ## TCMALLOC
-TCmallo may need to be disabled and can be done via `-DUSE_TCMALLOC=FALSE`
+TCmalloc may need to be disabled and can be done via `-DUSE_TCMALLOC=FALSE`
+
+## gepertool heap profiler & libunwnd
+Some machines do not build gperftools  with the heap profiling correctly. This can be disabled when building gperftools
+```
+conan install ~/code/CHM/ -if=. --build missing -o gperftools:heapprof=False
+```
 
 ## Matlab
 ### OSX 
