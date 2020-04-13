@@ -62,6 +62,13 @@ conan profile new default --detect --force
 
 to detect the new compiler settings. The `cppstd` and `libcxx` settings need to be reapplied once this is done.
 
+### Intel compiler
+Ensure the Intel compilervars is sourced, e.g.,
+```
+source /opt/intel/bin/compilervars.sh intel64
+```
+prior to running the conan. Use the above gcc settings for conan.
+
 ## Setup CHM source folders
 An out of source build should be used. This makes it easier to clean up and start from scratch. An example is given below:
 ```
@@ -86,6 +93,7 @@ If you need to build dependencies from source, use the `--build missing` option 
 ```
 conan install ~/CHM -if=. --build missing
 ```
+
 
 
 ### MPI
@@ -118,6 +126,12 @@ cmake ~/CHM -DCMAKE_INSTALL_PREFIX=/opt/chm-install -G "Ninja"
 Ninja speeds up compilation of CHM by ~6%.
 
 The default build option creates an optimizted “release” build. To build a debug build, use `-DCMAKE_BUILD_TYPE=Debug`.
+
+### Intel compiler
+Add the following cmake flags:
+```
+-DCMAKE_CXX_COMPILER=icpc -DCMAKE_C_COMPILER=icc -DCMAKE_FORTRAN_COMPILER=ifort
+```
 
 ## Building
 Using make
