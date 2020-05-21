@@ -73,7 +73,7 @@ prior to running the conan. Use the above gcc settings for conan.
 An out of source build should be used. This makes it easier to clean up and start from scratch. An example is given below:
 ```
 cd ~/
-git clone https://github.com/Chrismarsh/CHM.
+git clone https://github.com/Chrismarsh/CHM
 (cd CHM && git submodule update --init --recursive)
 
 mkdir ~/build-CHM && cd ~/build-CHM
